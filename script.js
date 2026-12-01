@@ -1,7 +1,7 @@
 'use strict';
 const translations = {
   es: {
-    skip:'Saltar al contenido', nav_features:'Funciones', nav_experience:'Experiencia', nav_news:'Novedades', nav_faq:'Preguntas', nav_contact:'Contacto',
+    skip:'Saltar al contenido', nav_features:'Funciones', nav_experience:'Experiencia', nav_news:'Descubre', nav_faq:'Preguntas', nav_contact:'Contacto',
     hero_eyebrow:'EL HOGAR DE TU BIBLIOTECA DIGITAL', hero_title_1:'Tus juegos.', hero_title_2:'Tu espacio.', hero_title_3:'Tus reglas.',
     hero_description:'Una forma más cómoda de organizar, encontrar y ejecutar tus juegos y aplicaciones en Windows. Todo lo que necesitas, en un solo lugar.',
     cta_store:'Descargar desde Microsoft Store', cta_explore:'Descubrir funciones',
@@ -16,7 +16,7 @@ const translations = {
     feature5_title:'Tus datos a salvo',feature5_body:'Exporta e importa una copia completa de tu biblioteca y configuración en un ZIP.',
     feature6_title:'Juega sin rodeos',feature6_body:'Busca, selecciona y ejecuta tus favoritos desde una interfaz clara y sencilla.',
     experience_kicker:'DISEÑADO PARA WINDOWS',experience_title:'La apariencia también importa.',experience_body:'Una experiencia visual limpia, con tonos oscuros y claros, colores de acento y controles organizados para que cada detalle encaje contigo.',experience_li1:'Tema claro y oscuro',experience_li2:'Colores de acento personalizables',experience_li3:'Vistas de lista y tarjetas',
-    news_kicker:'ACTUALIZACIONES',faq_kicker:'SIN COMPLICACIONES',faq_title:'Todo claro, desde el principio.',faq_description:'Las respuestas rápidas que necesitas antes de empezar.',
+    news_kicker:'TU BIBLIOTECA DIGITAL',faq_kicker:'SIN COMPLICACIONES',faq_title:'Todo claro, desde el principio.',faq_description:'Las respuestas rápidas que necesitas antes de empezar.',
     faq1_q:'¿SerLO PLay GamES es gratuito?',faq1_a:'Sí. Todas sus funciones están disponibles gratuitamente. El apoyo voluntario al proyecto no desbloquea contenido ni funciones.',
     faq2_q:'¿Dónde se descarga y actualiza?',faq2_a:'Se distribuye exclusivamente a través de Microsoft Store, que también gestiona sus actualizaciones.',
     faq3_q:'¿Puedo añadir mis juegos manualmente?',faq3_a:'Sí. Puedes buscar juegos instalados automáticamente o añadir juegos, aplicaciones y accesos directos por tu cuenta.',
@@ -26,7 +26,7 @@ const translations = {
     theme_label:'Cambiar a modo claro',menu_open:'Abrir menú',menu_close:'Cerrar menú',meta:'SerLO PLay GamES: organiza, personaliza y ejecuta tus juegos y aplicaciones en Windows. Gratis en Microsoft Store.',page_title:'SerLO PLay GamES — Tu universo, un solo lugar'
   },
   en: {
-    skip:'Skip to content',nav_features:'Features',nav_experience:'Experience',nav_news:'What’s new',nav_faq:'FAQ',nav_contact:'Contact',
+    skip:'Skip to content',nav_features:'Features',nav_experience:'Experience',nav_news:'Discover',nav_faq:'FAQ',nav_contact:'Contact',
     hero_eyebrow:'A HOME FOR YOUR DIGITAL LIBRARY',hero_title_1:'Your games.',hero_title_2:'Your space.',hero_title_3:'Your rules.',
     hero_description:'A simpler way to organize, find and launch your games and apps on Windows. Everything you need, all in one place.',
     cta_store:'Get it on Microsoft Store',cta_explore:'Explore features',hero_check_free:'Free',hero_check_os:'Windows 10 & 11 · 64-bit',hero_check_lang:'English & Spanish',
@@ -40,7 +40,7 @@ const translations = {
     feature5_title:'Back up your library',feature5_body:'Export and import your entire library and settings in a ZIP backup.',
     feature6_title:'Launch with ease',feature6_body:'Find, select and launch your favorites from a clean, straightforward interface.',
     experience_kicker:'BUILT FOR WINDOWS',experience_title:'Looks matter, too.',experience_body:'A clean visual experience with light and dark themes, accent colors and thoughtful controls that fit the way you use your PC.',experience_li1:'Light and dark themes',experience_li2:'Customizable accent colors',experience_li3:'List and card layouts',
-    news_kicker:'UPDATES',faq_kicker:'NO COMPLICATIONS',faq_title:'Everything you need to know.',faq_description:'Quick answers before you get started.',
+    news_kicker:'YOUR DIGITAL LIBRARY',faq_kicker:'NO COMPLICATIONS',faq_title:'Everything you need to know.',faq_description:'Quick answers before you get started.',
     faq1_q:'Is SerLO PLay GamES free?',faq1_a:'Yes. All features are available for free. Optional support does not unlock content or functionality.',
     faq2_q:'Where can I get updates?',faq2_a:'It is distributed exclusively through Microsoft Store, which also handles updates.',
     faq3_q:'Can I add games manually?',faq3_a:'Yes. You can automatically search for installed games or add games, apps and shortcuts yourself.',
@@ -118,7 +118,7 @@ function updateNews() {
   container.replaceChildren();
   for (const [index, item] of data.items.entries()) {
     const article = document.createElement('article'); article.className = 'news-card';
-    const number = document.createElement('span'); number.className = 'news-number'; number.textContent = String(index+1).padStart(2,'0');
+    const number = document.createElement('span'); number.className = 'news-number'; number.textContent = String(index+1);
     const heading = document.createElement('h3'); heading.textContent = item.title;
     const desc = document.createElement('p'); desc.textContent = item.body;
     article.append(number, heading, desc); container.append(article);
